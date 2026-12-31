@@ -2,3 +2,11 @@ name = "black-thorn"
 main = "src/index.js"
 compatibility_date = "2026-12-30"
 workers_dev = true
+
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "552c9af004b64df6bb4f6b2f3cf545dc"
+
+# OWNER_KEY is set as a Worker secret (not in git):
+#   npx wrangler secret put OWNER_KEY
+# Owner order list: GET /api/orders with header  x-owner-key: <OWNER_KEY>
