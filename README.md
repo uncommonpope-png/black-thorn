@@ -17,3 +17,8 @@ npx wrangler secret put OWNER_KEY
 npm run deploy
 ```
 Live: https://black-thorn.uncommonpope.workers.dev
+
+## Product photos
+- 16 shop products with photos (Craig inspo pics, labeled style inspiration until Kialie's own photos).
+- Images seeded in KV as `img:<key>`, served `GET /img/<key>`; source data in `src/images.js`.
+- Amazon bulk research: `amazon-bulk.md`; wholesale suppliers: `wholesale-suppliers.md` (local).

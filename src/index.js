@@ -1,23 +1,32 @@
+// Product photos: inspo images seeded in KV as img:<key> (source: src/images.js), served at /img/<key>
 const services=[["Earlobe single",60],["Earlobe pair",100],["Helix",70],["Tragus",80],["Conch",80],["Rook",90],["Daith",90],["Industrial",110],["Nostril",80],["Double nostril",140],["Septum",110],["Eyebrow",90],["Bridge",110],["Labret",90],["Vertical labret",100],["Medusa",100],["Navel",100],["Tongue",100],["Dermal",120],["Surface",120],["Jewelry change",25],["Downsize",25],["Consultation",0]];
 const products=[
-{id:"bat-industrial",name:"Black Bat Industrial Barbell",price:38,desc:"Black bat centerpiece, purple accents. 14G industrial."},
-{id:"spike-horseshoe",name:"Black & Purple Spike Horseshoe Ring",price:28,desc:"Horseshoe ring with spike cones. Septum / ear."},
-{id:"moon-heart",name:"Purple Moon Heart Butterfly Industrial",price:42,desc:"Black barbell, purple moon, heart & butterfly charms."},
-{id:"bat-studs",name:"Bat & Snake Lobe Studs (pair)",price:32,desc:"Black bat and snake studs for lobes."},
-{id:"spike-labret",name:"Spike Medusa / Labret Stud",price:24,desc:"Dark spike flat-back stud. Medusa, labret, helix."},
-{id:"thorn-hoops",name:"Black Thorn Hoop Earrings (pair)",price:36,desc:"Black thorn hoops, Planet Kia signature."},
-{id:"green-leopard",name:"Green Leopard Plug / Tunnel Pair",price:30,desc:"Dark green leopard print tunnels."},
-{id:"skeleton-studs",name:"Skeleton Hand Studs (pair)",price:26,desc:"Bone-white skeleton hand studs on black."}];
+{id:"bat-industrial",img:"bat-industrial",name:"Black Bat Industrial Barbell",price:38,desc:"Black bat centerpiece, purple accents. 14G industrial."},
+{id:"spike-horseshoe",img:"spike-horseshoe",name:"Black & Purple Spike Horseshoe Ring",price:28,desc:"Horseshoe ring with spike cones. Septum / ear."},
+{id:"moon-heart",img:"moon-heart",name:"Purple Moon Heart Butterfly Industrial",price:42,desc:"Black barbell, purple moon, heart & butterfly charms."},
+{id:"bat-studs",img:"bat-studs",name:"Bat & Snake Lobe Studs (pair)",price:32,desc:"Black bat and snake studs for lobes."},
+{id:"spike-labret",img:"spike-labret",name:"Spike Medusa / Labret Stud",price:24,desc:"Dark spike flat-back stud. Medusa, labret, helix."},
+{id:"thorn-hoops",img:"thorn-hoops",name:"Black Thorn Hoop Earrings (pair)",price:36,desc:"Black thorn hoops, Planet Kia signature."},
+{id:"green-leopard",img:"green-leopard",name:"Green Leopard Plug / Tunnel Pair",price:30,desc:"Dark green leopard print tunnels."},
+{id:"skeleton-studs",img:"skeleton-studs",name:"Skeleton Hand Studs (pair)",price:26,desc:"Bone-white skeleton hand studs on black."},
+{id:"goth-earrings",img:"goth-earrings",name:"Goth Earring Multipack — bat/cross/skull/spike",price:24,desc:"Amazon-style bulk fashion pack, healed lobes. Style inspo photo."},
+{id:"septum-pack",img:"septum-pack",name:"Black & Purple Septum Horseshoe Pack",price:26,desc:"Spike cone horseshoes, healed septum/ear. Style inspo photo."},
+{id:"lip-gloss",img:"lip-gloss",name:"Black Thorn Lip Gloss — dark purple/black shimmer",price:16,desc:"Gloss shade inspo photo; final shade/label confirmed before shipping."},
+{id:"lashes",img:"lashes",name:"Cat-Eye Faux Mink Lashes (pair)",price:14,desc:"Flared cat-eye strip lashes. Style inspo photo."},
+{id:"pressons",img:"pressons",name:"Black Stiletto Press-On Nails (set)",price:18,desc:"Long black stiletto set with glue/tabs. Style inspo photo."},
+{id:"chokers",img:"chokers",name:"Black Velvet / Lace Gothic Choker",price:18,desc:"Velvet lace choker, adjustable. Style inspo photo."},
+{id:"hair-clips",img:"hair-clips",name:"Bat Hair Clips (pair)",price:12,desc:"Black bat clips. Style inspo photo."},
+{id:"stickers",img:"stickers",name:"Goth Sticker Pack — skull/bat/spine",price:8,desc:"Waterproof vinyl sticker pack. Style inspo photo."}];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+Number(n).toFixed(2);
 function page(body,title="Black Thorn — Planet Kia"){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>
-body{margin:0;background:#07030d;color:#f3eaff;font-family:system-ui}main{max-width:980px;margin:auto;padding:32px 20px 70px}h1{font-size:58px;margin:0}h2{margin-top:44px;font-size:34px}.sub{color:#b7ff2e;letter-spacing:.2em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#160a28;border:1px solid #4b2a7a;border-radius:16px;padding:18px}.price{color:#b7ff2e;font-size:24px;font-weight:700}button{background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #4b2a7a;background:#120826;color:#fff}label{font-size:14px;color:#c9a7ff}.note{background:#1d1033;border-left:4px solid #b7ff2e;padding:14px;border-radius:8px}
+body{margin:0;background:#07030d;color:#f3eaff;font-family:system-ui}main{max-width:980px;margin:auto;padding:32px 20px 70px}h1{font-size:58px;margin:0}h2{margin-top:44px;font-size:34px}.sub{color:#b7ff2e;letter-spacing:.2em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card img{width:100%;height:240px;object-fit:cover;border-radius:12px;background:#000}.hero{width:100%;max-height:460px;object-fit:cover;object-position:center 30%;border-radius:18px;border:1px solid #4b2a7a}.tag{color:#c9a7ff;font-size:12px}.card{background:#160a28;border:1px solid #4b2a7a;border-radius:16px;padding:18px}.price{color:#b7ff2e;font-size:24px;font-weight:700}button{background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #4b2a7a;background:#120826;color:#fff}label{font-size:14px;color:#c9a7ff}.note{background:#1d1033;border-left:4px solid #b7ff2e;padding:14px;border-radius:8px}
 @media print{body{background:#fff;color:#000}.card,.note{background:#fff;border-color:#999}button{display:none}}
 </style></head><body><main>${body}</main></body></html>`}
 function home(){return page(`<p class="sub">PLANET KIA • KIALIE JONES</p><h1>🖤 Black Thorn 🦇</h1>
-<p>Piercing booking + earring jewelry brand. New York piercing prices, basic starter jewelry included. Jewelry orders ship to you.</p>
+<img class="hero" src="/img/hero" alt="Black Thorn purple ear curation inspiration"><p>Piercing booking + earring jewelry brand. New York piercing prices, basic starter jewelry included. Jewelry orders ship to you.</p>
 <h2>🦇 Jewelry Shop — order &amp; we ship it</h2>
-<div class="grid">${products.map(p=>`<article class="card"><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${money(p.price)}</p><label>Quantity <input type="number" min="0" max="10" value="0" data-qty="${p.id}"></label></article>`).join("")}</div>
+<p class="tag">Photos are style inspiration / example placements until Kialie\'s own product photos are added — exact piece, gauge and finish confirmed before payment/shipping. Healed piercings only unless stated sterile/titanium.</p><div class="grid">${products.map(p=>`<article class="card"><img src="/img/${p.img}" alt="${p.name} inspiration photo" loading="lazy"><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${money(p.price)}</p><label>Quantity <input type="number" min="0" max="10" value="0" data-qty="${p.id}"></label></article>`).join("")}</div>
 <h2>📦 Shipping order</h2>
 <p class="note">Fill your shipping address exactly where the jewelry should go. You'll get an order number + printable receipt. <b>No payment is taken on this page yet</b> — Kialie will contact you to confirm payment before shipping.</p>
 <form id="order">
@@ -75,6 +84,13 @@ export default{async fetch(req,env){
   const list=await env.ORDERS.list({prefix:"order:"});const orders=[];
   for(const k of list.keys){const v=await env.ORDERS.get(k.name);if(v)orders.push(JSON.parse(v))}
   orders.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));return Response.json({orders});
+ }
+ if(url.pathname.startsWith("/img/")){
+  const key="img:"+decodeURIComponent(url.pathname.slice(5));
+  const b64=env.ORDERS?await env.ORDERS.get(key):null;
+  if(!b64)return new Response("Image not found",{status:404});
+  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  return new Response(bin,{headers:{"content-type":"image/jpeg","cache-control":"public,max-age=86400"}});
  }
  if(url.pathname==="/health")return Response.json({ok:true,storage:!!env.ORDERS,products:products.length});
  return new Response("Not found",{status:404});
